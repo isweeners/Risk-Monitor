@@ -1,0 +1,97 @@
+"use strict";
+(() => {
+  const sources = [
+    {id:"war",title:"World War Risk",path:"/worldwar/",horizon:"12-month horizon",data:"/worldwar/data/index.json"},
+    {id:"ai",title:"AI Bubble Risk",path:"/ai/",horizon:"12–24-month horizon",data:"/ai/data/index.json"}
+  ];
+  const $ = id => document.getElementById(id);
+  const node = (tag,text,cls) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n; };
+  const fixed = n => Number(n).toFixed(2);
+  const sign = n => n===null?"—":(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(2);
+  const risk = n => Number((10-n).toFixed(2));
+  const delta = n => n===null?null:n===0?0:-n;
+  const dateNum = s => Date.parse(s+"T00:00:00Z");
+  const fmt = (s,short=false) => new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",...(short?{}:{year:"numeric"}),timeZone:"UTC"}).format(dateNum(s));
+  const cls = v => v>0?"risk-up":v<0?"risk-down":"neutral";
+  const cache = new Map(), errors=new Map();
+  let busy=false, range="all", lastChecked=null, selected=null;
+  function validate(d){
+    if(!d||d.schemaVersion!==1||!Array.isArray(d.observations)||!d.observations.length||!d.assessment||d.assessment.date!==d.asOf)throw Error("Invalid dataset");
+    const obs=d.observations, last=obs.at(-1);
+    if(last.date!==d.asOf||typeof d.assessment.summary!=="string"||obs[0].score!==5||obs[0].date!=="2026-11-21")throw Error("Invalid assessment");
+    if(obs.some((o,i)=>typeof o.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(o.date)||!Number.isFinite(dateNum(o.date))||typeof o.score!=="number"||!Number.isFinite(o.score)||o.score<0||o.score>10||(i>0&&o.date<=obs[i-1].date)||typeof o.status!=="string"||typeof o.summary!=="string"||typeof o.confidence!=="string"||(i>0&&(!Number.isFinite(o.change)||Math.round((o.score-obs[i-1].score)*100)!==Math.round(o.change*100)))))throw Error("Invalid score history");
+    return {asOf:d.asOf,assessment:d.assessment,observations:obs.map(o=>({...o,score:risk(o.score),change:delta(o.change)})),dailyLog:Array.isArray(d.dailyLog)?d.dailyLog:[]};
+  }
+  function metric(label,value,info,style){
+    const m=node("div");m.append(node("div",label,"metric-label"),node("div",value,"metric-value "+(style||"")),node("div",info,"metric-info"));return m;
+  }
+  function card(spec){
+    const d=cache.get(spec.id),error=errors.get(spec.id),c=node("article",undefined,"index-card "+spec.id);
+    const head=node("div",undefined,"card-header"),title=node("div");title.append(node("h2",spec.title),node("div",spec.horizon,"sub"));head.append(title);
+    if(!d){head.append(node("span",error?"Unavailable":"Loading","pill warning"));c.append(head,node("p",error?"Live dataset unavailable. Open the detailed page or retry.":"Loading live assessment…","load-error"));}
+    else{
+      const obs=d.observations,last=obs.at(-1),prior=obs.at(-2),total=Number((last.score-5).toFixed(2));
+      const provisional=(last.status+" "+(d.assessment.status||"")).toLowerCase().includes("provisional");
+      head.append(node("span",error?"Stale · retrying":provisional?"Provisional":last.status,error||provisional?"pill warning":"pill"));c.append(head);
+      const score=node("div",undefined,"score-row");score.append(node("span",fixed(last.score),"score "+cls(total)),node("span","/ 10","score-out"));c.append(score);
+      const trend=node("div",undefined,"trend "+cls(last.change));
+      trend.append(node("span",last.change>0?"↗":last.change<0?"↘":"→"),node("span",last.change===null?"Reference baseline":(last.change>0?"Risk increased":last.change<0?"Risk decreased":"No material change")+" · "+sign(last.change)));c.append(trend);
+      const sc=node("div",undefined,"scale");sc.setAttribute("role","img");sc.setAttribute("aria-label",fixed(last.score)+" relative risk out of 10");const marker=node("i",undefined,"marker");marker.style.left=(last.score*10)+"%";sc.append(node("i",undefined,"mid"),marker);c.append(sc);
+      const sl=node("div",undefined,"scale-label");sl.append(node("span","0 · Lower risk"),node("span","5 · Baseline"),node("span","10 · Higher risk"));c.append(sl);
+      const m=node("div",undefined,"metrics");m.append(metric("Since baseline",sign(total),"From 5.00 on Nov 21",cls(total)),metric("Confidence",last.confidence,"Evidence quality, not probability",""));c.append(m);
+      c.append(node("p",d.assessment.summary,"summary"));
+      if(spec.id==="ai"&&d.dailyLog.length){
+        const daily=d.dailyLog.at(-1);if(typeof daily.date==="string"&&/^d{4}-d{2}-d{2}$/.test(daily.date)&&Number.isFinite(dateNum(daily.date))){
+          const box=node("div",undefined,"daily");box.append(node("b","Daily watch · "+fmt(daily.date,true)),node("span",String(daily.direction||"No direction reported")+" — weekly score unchanged"));c.append(box);
+        }
+      }
+      if(error)c.append(node("p","Refresh failed; showing the last valid assessment.","load-error"));
+    }
+    const a=node("div",undefined,"actions"),link=node("a",undefined,"open");link.href=spec.path;link.append(node("span","Full assessment"),node("span","→"));a.append(link,node("span",d?"As of "+fmt(d.asOf):"","updated"));c.append(a);return c;
+  }
+  function renderCards(){ $("cards").replaceChildren(...sources.map(card)); }
+  function chart(){
+    const svg=$("chart"),w=Math.floor($("chart-wrap").clientWidth),h=Math.floor(svg.clientHeight);
+    if(w<100||h<100)return;svg.replaceChildren();svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    const series=sources.filter(s=>cache.has(s.id)).map(s=>({...s,obs:cache.get(s.id).observations}));if(!series.length)return;
+    const all=series.flatMap(s=>s.obs),max=Math.max(...all.map(o=>dateNum(o.date)));
+    series.forEach(s=>{s.obs=s.obs.filter(o=>range==="all"||dateNum(o.date)>=max-(Number(range)-1)*86400000)});
+    const points=series.flatMap(s=>s.obs);if(!points.length)return;
+    const lo=Math.min(...points.map(o=>dateNum(o.date))),hi=Math.max(...points.map(o=>dateNum(o.date)));
+    const L=32,R=w<500?18:45,T=17,B=29,W=w-L-R,H=h-T-B;
+    const x=d=>L+6+(W-12)*(hi===lo?.5:(dateNum(d)-lo)/(hi-lo));
+    const y=v=>T+(10-v)/10*H;
+    const ns="http://www.w3.org/2000/svg";const add=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;svg.append(n);return n};
+    svg.setAttribute("aria-label","Risk index history. "+series.map(s=>s.title+": "+s.obs.map(o=>fmt(o.date,true)+" "+fixed(o.score)).join(", ")).join(". "));
+    for(let i=0;i<=10;i+=2){add("line",{x1:L,x2:w-R,y1:y(i),y2:y(i),class:"gridline"});add("text",{x:L-7,y:y(i)+4,"text-anchor":"end"},i);}
+    add("line",{x1:L,x2:w-R,y1:y(5),y2:y(5),class:"baseline"});
+    let prev=-Infinity;const dates=[...new Set(points.map(o=>o.date))].sort();
+    dates.forEach((d,i)=>{const px=x(d),first=i===0,last=i===dates.length-1;if(first||last||(px-prev>65&&x(dates.at(-1))-px>65)){add("text",{x:first?L:last?w-R:px,y:h-7,"text-anchor":first?"start":last?"end":"middle"},fmt(d,true));prev=px;}});
+    for(const s of series){if(s.obs.length>1)add("polyline",{points:s.obs.map(o=>x(o.date)+","+y(o.score)).join(" "),class:"chart-line "+s.id});}
+    for(const s of series)for(const [i,o] of s.obs.entries()){
+      const px=x(o.date),py=y(o.score),prov=o.status.toLowerCase().includes("provisional");
+      add("circle",{cx:px,cy:py,r:4.6,class:"chart-point "+s.id+(prov?" provisional":"")});
+      const hit=add("circle",{cx:px,cy:py,r:8,tabindex:0,role:"button","aria-label":s.title+" "+fmt(o.date)+" risk "+fixed(o.score),"data-point":s.id+"-"+o.date,class:"chart-hit"});
+      const choose=()=>{selected={id:s.id,date:o.date};$("point-detail").replaceChildren(node("strong",s.title+" · "+fmt(o.date)+" · "+fixed(o.score)+" / 10"),document.createTextNode(" · "+o.status+" — "+o.summary));};
+      for(const ev of ["mouseenter","click","focus"])hit.addEventListener(ev,choose);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
+      if(i===s.obs.length-1){const dy=s.id==="war"?-10:19;add("text",{x:px-(w<500?4:0),y:py+dy,"text-anchor":"end",class:"chart-label "+s.id},fixed(o.score));}
+    }
+    if(selected){const s=series.find(s=>s.id===selected.id),o=s?.obs.find(o=>o.date===selected.date);if(o)$("point-detail").replaceChildren(node("strong",s.title+" · "+fmt(o.date)+" · "+fixed(o.score)+" / 10"),document.createTextNode(" · "+o.status+" — "+o.summary));}
+  }
+  async function refresh(){
+    if(busy)return;busy=true;$("refresh").disabled=true;
+    const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch(s.data,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return validate(await r.json());}));
+    result.forEach((r,i)=>{const id=sources[i].id;if(r.status==="fulfilled"){cache.set(id,r.value);errors.delete(id)}else errors.set(id,r.reason);});
+    lastChecked=new Date();$("refresh-status").textContent=errors.size?errors.size+" source"+(errors.size===1?"":"s")+" unavailable · retrying":"Checked "+lastChecked.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+    $("refresh-dot").className="dot "+(errors.size?"warn":"ok");
+    renderCards();chart();busy=false;$("refresh").disabled=false;
+  }
+  function applyTheme(t){document.documentElement.dataset.theme=t;$("theme").setAttribute("aria-pressed",String(t==="dark"));$("theme").setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");$("theme").textContent=t==="dark"?"☀":"◐";}
+  let pref="light";try{pref=localStorage.getItem("risk-monitor-theme")||"light";}catch{}applyTheme(pref==="dark"?"dark":"light");
+  $("theme").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(next);try{localStorage.setItem("risk-monitor-theme",next);}catch{}});
+  $("refresh").addEventListener("click",refresh);
+  document.querySelectorAll("[data-range]").forEach(b=>b.addEventListener("click",()=>{range=b.dataset.range;document.querySelectorAll("[data-range]").forEach(n=>n.setAttribute("aria-pressed",String(n===b)));chart()}));
+  if("ResizeObserver" in window)new ResizeObserver(chart).observe($("chart-wrap"));
+  setInterval(()=>{if(!document.hidden)refresh();},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+  renderCards();refresh();
+})();

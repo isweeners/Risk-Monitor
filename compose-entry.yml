@@ -1,0 +1,11 @@
+  risk-monitor:
+    image: nginx:alpine
+    container_name: risk-monitor
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    volumes:
+      - ${HOME}/.config/appdata/risk-monitor/site:/usr/share/nginx/html:ro
+      - ${HOME}/.config/appdata/risk-monitor/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${HOME}/.config/appdata/world-war-risk-dashboard/site:/usr/share/nginx/html/worldwar:ro
+      - ${HOME}/.config/appdata/ai-bubble-risk-dashboard/site:/usr/share/nginx/html/ai:ro
