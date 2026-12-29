@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Live evidence-weighted risk monitoring dashboard.">
 <title>Global Risk Monitor</title>
-<link rel="stylesheet" href="monitor.css"><script defer src="monitor.js"></script>
+<link rel="stylesheet" href="monitor.css"><link rel="stylesheet" href="signals.css"><script defer src="monitor.js"></script><script defer src="signals.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to summary</a>
@@ -22,6 +22,11 @@
     <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="img" aria-label="Historical risk observations"></svg></div>
     <div class="legend"><span><i class="legend-dot war"></i> World War Risk</span><span><i class="legend-dot ai"></i> AI Bubble Risk</span><span><i class="baseline-key"></i> 5.00 reference</span><span><i class="open-key"></i> Provisional</span></div>
     <div class="chart-detail" id="point-detail" aria-live="polite">Select an observation to see its date and score.</div>
+  </section>
+  <section class="panel signals-panel" aria-labelledby="signals-title">
+    <div class="panel-heading"><div><h2 id="signals-title">Prediction Market Signals</h2><p>Polymarket · contract-specific market-implied YES probabilities</p></div><span id="signals-status" class="pill" role="status">Checking feed…</span></div>
+    <div id="signals-groups" class="signals-groups" aria-live="polite"></div>
+    <div class="signals-note"><p>Supplemental sentiment only. Market probabilities are not our risk index or the probability of a world war or AI collapse. Each contract has its own deadline and resolution rules. Seven-day changes use historical prices, not differences between rolling contract selections.</p><a href="https://polymarket.com/" target="_blank" rel="noopener noreferrer">Source: Polymarket ↗</a></div>
   </section>
   <aside class="methods"><div><h2>How to read this dashboard</h2><p>Both indexes start at 5.00 on November 21, 2026. Values are subjective relative-risk measures, not calibrated probabilities. A higher score indicates rising relative risk; the scores are not directly comparable probabilities of two different events.</p></div><div><h2>Data and updates</h2><p>Each index has its own methodology and assessment horizon. The summary reads the same validated data as the detailed dashboards and refreshes every minute when visible. Recovered or provisional observations are identified in the full assessments.</p></div></aside>
   <footer><span>Global Risk Monitor · source-backed assessments</span><span>Not a statistical probability or prediction.</span></footer>
