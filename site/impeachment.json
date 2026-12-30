@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-29",
+  "assessment": {
+    "date": "2026-12-29",
+    "status": "Provisional",
+    "summary": "Calls for impeachment over Cuba raised the index slightly. House leaders emphasized a war powers vote. The December 9 vote to table a resolution still weighs against near-term action."
+  },
+  "observations": [
+    {
+      "date": "2026-11-21",
+      "score": 5,
+      "change": null,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "Reference baseline."
+    },
+    {
+      "date": "2026-11-29",
+      "score": 4.92,
+      "change": -0.08,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "The earlier review cited a wider incoming Democratic House majority. The change in seat count remains unverified."
+    },
+    {
+      "date": "2026-12-06",
+      "score": 4.69,
+      "change": -0.23,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "On Dec 3, Rep. Al Green introduced H.Res. 1684 against President Trump. The House referred it to Judiciary.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih"
+    },
+    {
+      "date": "2026-12-13",
+      "score": 4.84,
+      "change": 0.15,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "The House tabled a separate Trump resolution, H.Res. 1690, on Dec 9. That reduced immediate momentum.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1690ih"
+    },
+    {
+      "date": "2026-12-20",
+      "score": 4.79,
+      "change": -0.05,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "The earlier review cited incoming Judiciary leadership’s investigation plans. The timing remains unverified."
+    },
+    {
+      "date": "2026-12-27",
+      "score": 4.74,
+      "change": -0.05,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "House Democrats hired a new lead lawyer. Added oversight capacity is an indirect signal.",
+      "source": "https://www.reuters.com/legal/legalindustry/house-democrats-hire-new-top-lawyer-take-trumps-abuse-power-2026-12-23/"
+    },
+    {
+      "date": "2026-12-29",
+      "score": 4.69,
+      "change": -0.05,
+      "status": "Provisional",
+      "confidence": "Low",
+      "summary": "Rep. Ro Khanna called for impeachment over Cuba. House leadership focused on war powers, limiting the signal.",
+      "source": "https://www.washingtonsun.com/congress/democrats-impeach-trump-cuba"
+    }
+  ],
+  "watchlist": [
+    {
+      "office": "President",
+      "name": "Donald Trump",
+      "signal": "H.Res. 1684 referred to Judiciary. A separate resolution, H.Res. 1690, was tabled.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih"
+    },
+    {
+      "office": "Defense",
+      "name": "Pete Hegseth",
+      "signal": "H.Res. 1655 introduced in the 119th Congress.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1655ih"
+    },
+    {
+      "office": "Health and Human Services",
+      "name": "Robert F. Kennedy Jr.",
+      "signal": "H.Res. 944 introduced in the 119th Congress.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres944ih"
+    },
+    {
+      "office": "Vice President",
+      "name": "JD Vance",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "State",
+      "name": "Marco Rubio",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Treasury",
+      "name": "Scott Bessent",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Justice",
+      "name": "Todd Blanche",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Interior",
+      "name": "Doug Burgum",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Agriculture",
+      "name": "Brooke Rollins",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Commerce",
+      "name": "Howard Lutnick",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Labor",
+      "name": "Keith Sonderling",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Housing and Urban Development",
+      "name": "Scott Turner",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Transportation",
+      "name": "Sean Duffy",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Energy",
+      "name": "Chris Wright",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Education",
+      "name": "Linda McMahon",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Veterans Affairs",
+      "name": "Doug Collins",
+      "signal": "No matching resolution verified in this review."
+    },
+    {
+      "office": "Homeland Security",
+      "name": "Markwayne Mullin",
+      "signal": "No matching resolution verified in this review."
+    }
+  ]
+}

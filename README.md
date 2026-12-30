@@ -1,6 +1,6 @@
 # Global Risk Monitor
 
-A summary hub for the World War and AI Bubble Risk dashboards, with live scores, direction, confidence, a shared 0–10 historical chart, and links to both original detailed assessments. The summary uses risk = 10 − stored stability score and preserves the common 5.00 reference; it is not a calibrated probability, and the indexes are not directly comparable probabilities.
+A summary hub for the World War, AI Bubble and Executive Impeachment Risk dashboards, with live scores, direction, confidence, a shared 0–10 historical chart, and links to all detailed assessments. The summary uses risk = 10 − stored stability score and preserves the common 5.00 reference; it is not a calibrated probability, and the indexes are not directly comparable probabilities.
 
 ## Install in central Compose
 
@@ -61,3 +61,15 @@ API references:
 - https://docs.polymarket.com/market-data/discover-markets
 - https://docs.polymarket.com/market-data/market-details
 - https://docs.polymarket.com/migrate/data-api-v1-to-v2
+
+## Executive impeachment risk
+
+On an existing installation with signals, run as the app owner:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/update-impeachment.sh -o /tmp/update-impeachment.sh && bash /tmp/update-impeachment.sh
+```
+
+Open /#impeachment. The installer backs up the four affected files, verifies their HTTP contents on port 8082 and restores backups on verification failure. It leaves Compose, cron and proxies alone. Run it again to pull future GitHub revisions. Browser refresh reads the installed snapshot.
+
+site/impeachment.json stores stability (10 minus displayed risk) and signed stability changes, like the other sources. Nov 21 through Dec 29, 2026 are provisional reconstructions from the prior review. The index tracks House adoption of articles against any covered official within 12 months. Source links support events only. Watchlist entries are a limited search of 119th Congress resolutions against current officials. Recheck the roster and bill status at each review.

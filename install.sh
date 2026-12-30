@@ -46,11 +46,12 @@ fetch() {
 fetch site/index.html
 fetch site/monitor.css
 fetch site/monitor.js
+fetch site/impeachment.json
 fetch site/signals.css
 fetch site/signals.js
 fetch nginx.conf
 fetch compose-entry.yml
-for f in site/index.html site/monitor.css site/monitor.js site/signals.css site/signals.js nginx.conf compose-entry.yml; do [[ -s "$stage/$f" ]] || die "Empty downloaded file: $f"; done
+for f in site/index.html site/monitor.css site/monitor.js site/impeachment.json site/signals.css site/signals.js nginx.conf compose-entry.yml; do [[ -s "$stage/$f" ]] || die "Empty downloaded file: $f"; done
 backup=$(mktemp "$OVERRIDE.backup.XXXXXXXX")
 cp -p -- "$OVERRIDE" "$backup"
 # The observed central file has a conventional block-form services mapping.
@@ -78,7 +79,7 @@ cmp -s "$OVERRIDE" "$backup" || die "Override changed during preparation; stoppi
 # Create only new appdata; both existing dashboards remain read-only bind mounts.
 mkdir -p "$(dirname "$APP")"
 mkdir -m 755 "$APP" "$APP/site" "$APP/site/worldwar" "$APP/site/ai"
-install -m 644 "$stage/site/index.html" "$stage/site/monitor.css" "$stage/site/monitor.js" "$stage/site/signals.css" "$stage/site/signals.js" "$APP/site/"
+install -m 644 "$stage/site/index.html" "$stage/site/monitor.css" "$stage/site/monitor.js" "$stage/site/impeachment.json" "$stage/site/signals.css" "$stage/site/signals.js" "$APP/site/"
 install -m 644 "$stage/nginx.conf" "$APP/nginx.conf"
 mv -f -- "$candidate" "$OVERRIDE"
 echo "Compose override backup: $backup"

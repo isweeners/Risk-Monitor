@@ -2,7 +2,8 @@
 (() => {
   const sources = [
     {id:"war",title:"World War Risk",path:"/worldwar/",horizon:"12-month horizon",data:"/worldwar/data/index.json"},
-    {id:"ai",title:"AI Bubble Risk",path:"/ai/",horizon:"12–24-month horizon",data:"/ai/data/index.json"}
+    {id:"ai",title:"AI Bubble Risk",path:"/ai/",horizon:"12–24-month horizon",data:"/ai/data/index.json"},
+    {id:"imp",title:"Impeachment Risk",path:"#impeachment",horizon:"U.S. House · 12 months",data:"/impeachment.json"}
   ];
   const $ = id => document.getElementById(id);
   const node = (tag,text,cls) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n; };
@@ -20,7 +21,7 @@
     const obs=d.observations, last=obs.at(-1);
     if(last.date!==d.asOf||typeof d.assessment.summary!=="string"||obs[0].score!==5||obs[0].date!=="2026-11-21")throw Error("Invalid assessment");
     if(obs.some((o,i)=>typeof o.date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(o.date)||!Number.isFinite(dateNum(o.date))||typeof o.score!=="number"||!Number.isFinite(o.score)||o.score<0||o.score>10||(i>0&&o.date<=obs[i-1].date)||typeof o.status!=="string"||typeof o.summary!=="string"||typeof o.confidence!=="string"||(i>0&&(!Number.isFinite(o.change)||Math.round((o.score-obs[i-1].score)*100)!==Math.round(o.change*100)))))throw Error("Invalid score history");
-    return {asOf:d.asOf,assessment:d.assessment,observations:obs.map(o=>({...o,score:risk(o.score),change:delta(o.change)})),dailyLog:Array.isArray(d.dailyLog)?d.dailyLog:[]};
+    return {watchlist:d.watchlist,asOf:d.asOf,assessment:d.assessment,observations:obs.map(o=>({...o,score:risk(o.score),change:delta(o.change)})),dailyLog:Array.isArray(d.dailyLog)?d.dailyLog:[]};
   }
   function metric(label,value,info,style){
     const m=node("div");m.append(node("div",label,"metric-label"),node("div",value,"metric-value "+(style||"")),node("div",info,"metric-info"));return m;
@@ -49,7 +50,26 @@
     }
     const a=node("div",undefined,"actions"),link=node("a",undefined,"open");link.href=spec.path;link.append(node("span","Full assessment"),node("span","→"));a.append(link,node("span",d?"As of "+fmt(d.asOf):"","updated"));c.append(a);return c;
   }
-  function renderCards(){ $("cards").replaceChildren(...sources.map(card)); }
+  function table(id,headers,rows){
+    const t=node("table"),head=t.createTHead().insertRow();
+    for(const title of headers){const th=node("th",title);th.scope="col";head.append(th)}
+    const body=t.createTBody();
+    for(const {values,source} of rows){
+      const row=body.insertRow();
+      for(const value of values)row.insertCell().textContent=value;
+      if(source&&/^https:\/\//.test(source)){
+        const a=node("a"," Source ↗");a.href=source;row.lastChild.append(a);
+      }
+    }
+    $(id).replaceChildren(t);
+  }
+  function renderCards(){
+    const data=cache.get("imp");
+    if(data){
+      table("ledger",["Review","Risk","Change","Evidence"],data.observations.map(o=>({values:[fmt(o.date),fixed(o.score),sign(o.change),o.summary],source:o.source})));
+      table("officials",["Office","Official","House activity"],data.watchlist.map(o=>({values:[o.office,o.name,o.signal],source:o.source})));
+    }else if(errors.has("imp"))$("ledger").textContent="Assessment unavailable. Refresh to retry.";
+     $("cards").replaceChildren(...sources.map(card)); }
   function chart(){
     const svg=$("chart"),w=Math.floor($("chart-wrap").clientWidth),h=Math.floor(svg.clientHeight);
     if(w<100||h<100)return;svg.replaceChildren();svg.setAttribute("viewBox","0 0 "+w+" "+h);
@@ -74,13 +94,15 @@
       const hit=add("circle",{cx:px,cy:py,r:8,tabindex:0,role:"button","aria-label":s.title+" "+fmt(o.date)+" risk "+fixed(o.score),"data-point":s.id+"-"+o.date,class:"chart-hit"});
       const choose=()=>{selected={id:s.id,date:o.date};$("point-detail").replaceChildren(node("strong",s.title+" · "+fmt(o.date)+" · "+fixed(o.score)+" / 10"),document.createTextNode(" · "+o.status+" — "+o.summary));};
       for(const ev of ["mouseenter","click","focus"])hit.addEventListener(ev,choose);hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
-      if(i===s.obs.length-1){const dy=s.id==="war"?-10:19;add("text",{x:px-(w<500?4:0),y:py+dy,"text-anchor":"end",class:"chart-label "+s.id},fixed(o.score));}
+      if(i===s.obs.length-1){const dy=s.id==="war"?-10:s.id==="imp"?-28:19;add("text",{x:px-(w<500?4:0),y:py+dy,"text-anchor":"end",class:"chart-label "+s.id},fixed(o.score));}
     }
     if(selected){const s=series.find(s=>s.id===selected.id),o=s?.obs.find(o=>o.date===selected.date);if(o)$("point-detail").replaceChildren(node("strong",s.title+" · "+fmt(o.date)+" · "+fixed(o.score)+" / 10"),document.createTextNode(" · "+o.status+" — "+o.summary));}
   }
   async function refresh(){
     if(busy)return;busy=true;$("refresh").disabled=true;
-    const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch(s.data,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return validate(await r.json());}));
+    const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch(s.data,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=validate(await r.json());
+      if(s.id==="imp"&&(!Array.isArray(data.watchlist)||data.watchlist.length!==17||data.watchlist.some(o=>!o?.name||!o.office||!o.signal)))throw Error("Invalid watchlist");
+      return data;}));
     result.forEach((r,i)=>{const id=sources[i].id;if(r.status==="fulfilled"){cache.set(id,r.value);errors.delete(id)}else errors.set(id,r.reason);});
     lastChecked=new Date();$("refresh-status").textContent=errors.size?errors.size+" source"+(errors.size===1?"":"s")+" unavailable · retrying":"Checked "+lastChecked.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
     $("refresh-dot").className="dot "+(errors.size?"warn":"ok");
