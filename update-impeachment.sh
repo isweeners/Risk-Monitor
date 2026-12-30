@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 umask 077
-echo "Installing standalone impeachment dashboard 4a7638b"
+echo "Installing official sub-scores e7b28d3"
 app="$HOME/.config/appdata/risk-monitor"
 site="$app/site"
 [[ -s "$site/index.html" && -s "$site/signals.js" ]] || { echo "Install Risk Monitor and signals first" >&2; exit 1; }
@@ -13,12 +13,14 @@ mkdir -p "$stage/impeachment" "$backup/impeachment"
 files=(impeachment.json monitor.css monitor.js impeachment/index.html index.html)
 for f in "${files[@]}"; do
   echo "Downloading $f"
-  curl -fsSL --proto '=https' --retry 2 --max-time 45 "https://raw.githubusercontent.com/isweeners/Risk-Monitor/4a7638b109ebcad4bcbe70e683bbcf5462ebfa04/site/$f" -o "$stage/$f"
+  curl -fsSL --proto '=https' --retry 2 --max-time 45 "https://raw.githubusercontent.com/isweeners/Risk-Monitor/e7b28d34ebae3b09fb2f73e9e0ab71dc63b012c1/site/$f" -o "$stage/$f"
   test -s "$stage/$f"
   if [[ -f "$site/$f" ]]; then cp -p "$site/$f" "$backup/"; fi
 done
 grep -q 'href="/impeachment/"' "$stage/index.html"
 grep -q 'data-page="imp"' "$stage/impeachment/index.html"
+grep -q 'officialScore' "$stage/monitor.js"
+grep -q 'v=officials1' "$stage/impeachment/index.html"
 grep -q 'dataset.page' "$stage/monitor.js"
 grep -q 'impeachment.json' "$stage/monitor.js"
 grep -q 'chart-line.imp' "$stage/monitor.css"
