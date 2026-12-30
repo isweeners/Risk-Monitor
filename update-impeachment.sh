@@ -8,13 +8,16 @@ stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 backup=$(mktemp -d "$app/backup-impeachment.XXXXXXXX")
 echo "Backup $backup"
-files=(impeachment.json monitor.css monitor.js index.html)
+mkdir -p "$stage/impeachment" "$backup/impeachment"
+files=(impeachment.json monitor.css monitor.js impeachment/index.html index.html)
 for f in "${files[@]}"; do
   curl -fsSL --proto '=https' --retry 2 --max-time 45 "https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/site/$f" -o "$stage/$f"
   test -s "$stage/$f"
   if [[ -f "$site/$f" ]]; then cp -p "$site/$f" "$backup/"; fi
 done
-grep -q 'id="impeachment"' "$stage/index.html"
+grep -q 'href="/impeachment/"' "$stage/index.html"
+grep -q 'data-page="imp"' "$stage/impeachment/index.html"
+grep -q 'dataset.page' "$stage/monitor.js"
 grep -q 'impeachment.json' "$stage/monitor.js"
 grep -q 'chart-line.imp' "$stage/monitor.css"
 python3 - "$stage/impeachment.json" "$site/impeachment.json" <<'PY'
@@ -32,6 +35,7 @@ rollback(){
   done
   exit 1
 }
+mkdir -p -m 755 "$site/impeachment"
 trap rollback ERR
 for f in "${files[@]}"; do
   tmp=$(mktemp "$site/.upgrade.XXXXXXXX")
@@ -42,5 +46,7 @@ for f in "${files[@]}"; do
   curl -fsS --max-time 8 "http://127.0.0.1:8082/$f" -o "$stage/served"
   cmp "$stage/$f" "$stage/served"
 done
+curl -fsS --max-time 8 http://127.0.0.1:8082/impeachment/ -o "$stage/served"
+cmp "$stage/impeachment/index.html" "$stage/served"
 trap - ERR
 echo "Impeachment dashboard verified on port 8082"

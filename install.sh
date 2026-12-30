@@ -39,11 +39,12 @@ PYPORT
 stage=$(mktemp -d)
 candidate=$(mktemp "$COMPOSE_DIR/.risk-monitor-override.XXXXXXXX")
 trap 'rm -rf -- "$stage"; rm -f -- "$candidate"' EXIT
-mkdir -p "$stage/site"
+mkdir -p "$stage/site/impeachment"
 fetch() {
   curl -fsS --proto '=https' --tlsv1.2 --connect-timeout 10 --max-time 45 --retry 2 --max-filesize 5000000 "$ROOT/$1" -o "$stage/$1"
 }
 fetch site/index.html
+fetch site/impeachment/index.html
 fetch site/monitor.css
 fetch site/monitor.js
 fetch site/impeachment.json
@@ -51,7 +52,7 @@ fetch site/signals.css
 fetch site/signals.js
 fetch nginx.conf
 fetch compose-entry.yml
-for f in site/index.html site/monitor.css site/monitor.js site/impeachment.json site/signals.css site/signals.js nginx.conf compose-entry.yml; do [[ -s "$stage/$f" ]] || die "Empty downloaded file: $f"; done
+for f in site/impeachment/index.html site/index.html site/monitor.css site/monitor.js site/impeachment.json site/signals.css site/signals.js nginx.conf compose-entry.yml; do [[ -s "$stage/$f" ]] || die "Empty downloaded file: $f"; done
 backup=$(mktemp "$OVERRIDE.backup.XXXXXXXX")
 cp -p -- "$OVERRIDE" "$backup"
 # The observed central file has a conventional block-form services mapping.
@@ -78,7 +79,8 @@ docker compose -f "$BASE" -f "$candidate" config --services | grep -Fxq "$SERVIC
 cmp -s "$OVERRIDE" "$backup" || die "Override changed during preparation; stopping"
 # Create only new appdata; both existing dashboards remain read-only bind mounts.
 mkdir -p "$(dirname "$APP")"
-mkdir -m 755 "$APP" "$APP/site" "$APP/site/worldwar" "$APP/site/ai"
+mkdir -m 755 "$APP" "$APP/site" "$APP/site/worldwar" "$APP/site/ai" "$APP/site/impeachment"
+install -m 644 "$stage/site/impeachment/index.html" "$APP/site/impeachment/"
 install -m 644 "$stage/site/index.html" "$stage/site/monitor.css" "$stage/site/monitor.js" "$stage/site/impeachment.json" "$stage/site/signals.css" "$stage/site/signals.js" "$APP/site/"
 install -m 644 "$stage/nginx.conf" "$APP/nginx.conf"
 mv -f -- "$candidate" "$OVERRIDE"
@@ -94,6 +96,8 @@ curl -fsS --max-time 5 http://127.0.0.1:8082/worldwar/ -o "$stage/war.html"
 curl -fsS --max-time 5 http://127.0.0.1:8082/ai/ -o "$stage/ai.html"
 cmp -s "$stage/war.html" "$WAR/index.html" || die "World War subpage verification failed"
 cmp -s "$stage/ai.html" "$AI/index.html" || die "AI Bubble subpage verification failed"
+curl -fsS --max-time 5 http://127.0.0.1:8082/impeachment/ -o "$stage/imp.html"
+cmp -s "$stage/imp.html" "$APP/site/impeachment/index.html" || die "Impeachment verification failed"
 for path in worldwar ai; do
   curl -fsS --max-time 5 "http://127.0.0.1:8082/$path/data/index.json" -o "$stage/$path.json"
   python3 - "$stage/$path.json" <<'PYCHECK'
@@ -102,7 +106,7 @@ d=json.load(open(sys.argv[1]));assert d["schemaVersion"]==1 and d["observations"
 print("Validated:",d["asOf"],"displayed risk",round(10-d["observations"][-1]["score"],2))
 PYCHECK
 done
-echo "Risk Monitor installed in central Compose. Summary and both sub-pages verified on port 8082."
+echo "Risk Monitor installed in central Compose. Summary and all three subpages verified on port 8082."
 echo "Existing dashboards, their data, and sync schedules were left unchanged."
 
 echo "For optional live prediction-market data, run the documented update-signals.sh upgrade."

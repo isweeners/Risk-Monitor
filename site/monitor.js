@@ -1,10 +1,12 @@
 "use strict";
 (() => {
+  const detail=document.body.dataset.page==="imp";
+  if(!detail && location.hash==="#impeachment"){ location.replace("/impeachment/"); return; }
   const sources = [
     {id:"war",title:"World War Risk",path:"/worldwar/",horizon:"12-month horizon",data:"/worldwar/data/index.json"},
     {id:"ai",title:"AI Bubble Risk",path:"/ai/",horizon:"12–24-month horizon",data:"/ai/data/index.json"},
-    {id:"imp",title:"Impeachment Risk",path:"#impeachment",horizon:"U.S. House · 12 months",data:"/impeachment.json"}
-  ];
+    {id:"imp",title:"Impeachment Risk",path:"/impeachment/",horizon:"U.S. House · 12 months",data:"/impeachment.json"}
+  ].filter(s=>!detail||s.id==="imp");
   const $ = id => document.getElementById(id);
   const node = (tag,text,cls) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n; };
   const fixed = n => Number(n).toFixed(2);
@@ -48,7 +50,7 @@
       }
       if(error)c.append(node("p","Refresh failed; showing the last valid assessment.","load-error"));
     }
-    const a=node("div",undefined,"actions"),link=node("a",undefined,"open");link.href=spec.path;link.append(node("span","Full assessment"),node("span","→"));a.append(link,node("span",d?"As of "+fmt(d.asOf):"","updated"));c.append(a);return c;
+    const a=node("div",undefined,"actions"),link=node("a",undefined,"open");link.href=detail?"#watchlist":spec.path;link.append(node("span",detail?"Official watchlist":"Full assessment"),node("span","→"));a.append(link,node("span",d?"As of "+fmt(d.asOf):"","updated"));c.append(a);return c;
   }
   function table(id,headers,rows){
     const t=node("table"),head=t.createTHead().insertRow();
@@ -64,11 +66,11 @@
     $(id).replaceChildren(t);
   }
   function renderCards(){
-    const data=cache.get("imp");
+    const data=detail && cache.get("imp");
     if(data){
       table("ledger",["Review","Risk","Change","Evidence"],data.observations.map(o=>({values:[fmt(o.date),fixed(o.score),sign(o.change),o.summary],source:o.source})));
       table("officials",["Office","Official","House activity"],data.watchlist.map(o=>({values:[o.office,o.name,o.signal],source:o.source})));
-    }else if(errors.has("imp"))$("ledger").textContent="Assessment unavailable. Refresh to retry.";
+    }else if(detail && errors.has("imp"))$("ledger").textContent="Assessment unavailable. Refresh to retry.";
      $("cards").replaceChildren(...sources.map(card)); }
   function chart(){
     const svg=$("chart"),w=Math.floor($("chart-wrap").clientWidth),h=Math.floor(svg.clientHeight);
@@ -100,13 +102,19 @@
   }
   async function refresh(){
     if(busy)return;busy=true;$("refresh").disabled=true;
+    try {
     const result=await Promise.allSettled(sources.map(async s=>{const r=await fetch(s.data,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const data=validate(await r.json());
       if(s.id==="imp"&&(!Array.isArray(data.watchlist)||data.watchlist.length!==17||data.watchlist.some(o=>!o?.name||!o.office||!o.signal)))throw Error("Invalid watchlist");
       return data;}));
     result.forEach((r,i)=>{const id=sources[i].id;if(r.status==="fulfilled"){cache.set(id,r.value);errors.delete(id)}else errors.set(id,r.reason);});
     lastChecked=new Date();$("refresh-status").textContent=errors.size?errors.size+" source"+(errors.size===1?"":"s")+" unavailable · retrying":"Checked "+lastChecked.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
     $("refresh-dot").className="dot "+(errors.size?"warn":"ok");
-    renderCards();chart();busy=false;$("refresh").disabled=false;
+    renderCards();chart();
+    }catch(err){
+      console.error(err);
+      $("refresh-status").textContent="Display error · refresh to retry";
+      if(detail)$("ledger").textContent="Could not display history. Use the source data link below.";
+    }finally{busy=false;$("refresh").disabled=false;}
   }
   function applyTheme(t){document.documentElement.dataset.theme=t;$("theme").setAttribute("aria-pressed",String(t==="dark"));$("theme").setAttribute("aria-label",t==="dark"?"Switch to light theme":"Switch to dark theme");$("theme").textContent=t==="dark"?"☀":"◐";}
   let pref="light";try{pref=localStorage.getItem("risk-monitor-theme")||"light";}catch{}applyTheme(pref==="dark"?"dark":"light");

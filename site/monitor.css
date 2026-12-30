@@ -16,3 +16,14 @@
 @media(min-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card-header{flex-wrap:wrap}}
 @media(min-width:601px) and (max-width:1099px){.index-card.imp{grid-column:1/-1}}
 @media(max-width:760px){.topinner{flex-wrap:wrap}.topinner nav{order:3;flex:1 0 100%;gap:3px}.topinner nav a{padding:6px;font-size:11px}.theme{margin-left:auto}.inquiry td,.inquiry th{padding:6px 4px;font-size:12px}.inquiry td:last-child{min-width:150px}}
+
+.outlook{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,2fr);gap:18px}
+.outlook .cards{grid-template-columns:1fr;min-width:0}
+.outlook .panel{margin:0;display:flex;flex-direction:column}
+.outlook .chart-wrap{flex:1;display:grid;min-height:255px}
+.outlook #chart{height:100%;min-height:255px}
+.inquiry h2{margin:0;letter-spacing:-.03em}
+.inquiry+footer{margin-top:24px}
+.inquiry+footer a{color:var(--primary)}
+@media(max-width:940px){.outlook{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.outlook .panel-heading{flex-wrap:wrap}.inquiry table,.inquiry tbody,.inquiry tr,.inquiry td{display:block}.inquiry tr{padding:10px 0;border-bottom:1px solid var(--border)}.inquiry td{border:none;padding:3px 0;font-size:14px}.inquiry thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.inquiry td:first-child{font-weight:700}#ledger td:not(:last-child){display:inline-block;margin-right:12px}#ledger td:nth-child(2):before{content:"Risk "}#ledger td:nth-child(3):before{content:"Δ "}}

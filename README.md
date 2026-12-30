@@ -10,13 +10,14 @@ On the Docker host, as the owner of the appdata and central Compose files:
 curl -fsSL https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/install.sh -o /tmp/install-risk-monitor.sh && bash /tmp/install-risk-monitor.sh
 ```
 
-The installer adds only the `risk-monitor` service to `~/.docker/compose/docker-compose.override.yml`, backs up the original, validates the full Compose configuration, and starts only this service on 8082. Both existing dashboard directories are mounted read-only with no duplicate data or new update schedule. It verifies the summary, both subpages, and their JSON routes over local HTTP.
+The installer adds only the `risk-monitor` service to `~/.docker/compose/docker-compose.override.yml`, backs up the original, validates the full Compose configuration, and starts only this service on 8082. Both existing dashboard directories are mounted read-only with no duplicate data or new update schedule. It verifies the summary, all three subpages, and their JSON routes over local HTTP.
 
 Configure one Nginx Proxy Manager host with a valid HTTPS certificate for `risk.cyberhub.net` to the Docker host on port 8082. The routes are:
 
 - `/` — summary
 - `/worldwar/` — World War Risk
 - `/ai/` — AI Bubble Risk
+- `/impeachment/` — Executive Impeachment Risk
 
 The original World War proxy need not change. The two data files remain authoritative in their existing projects.
 
@@ -70,6 +71,6 @@ On an existing installation with signals, run as the app owner:
 curl -fsSL https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/update-impeachment.sh -o /tmp/update-impeachment.sh && bash /tmp/update-impeachment.sh
 ```
 
-Open /#impeachment. The installer backs up the four affected files, verifies their HTTP contents on port 8082 and restores backups on verification failure. It leaves Compose, cron and proxies alone. Run it again to pull future GitHub revisions. Browser refresh reads the installed snapshot.
+Open /impeachment/. The installer backs up the affected files, verifies their HTTP contents on port 8082 and restores backups on verification failure. It leaves Compose, cron and proxies alone. Run it again to pull future GitHub revisions. Browser refresh reads the installed snapshot.
 
 site/impeachment.json stores stability (10 minus displayed risk) and signed stability changes, like the other sources. Nov 21 through Dec 29, 2026 are provisional reconstructions from the prior review. The index tracks House adoption of articles against any covered official within 12 months. Source links support events only. Watchlist entries are a limited search of 119th Congress resolutions against current officials. Recheck the roster and bill status at each review.

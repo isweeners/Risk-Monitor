@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Live evidence-weighted risk monitoring dashboard.">
 <title>Global Risk Monitor</title>
-<link rel="stylesheet" href="monitor.css"><link rel="stylesheet" href="signals.css"><script defer src="monitor.js"></script><script defer src="signals.js"></script>
+<link rel="stylesheet" href="/monitor.css?v=imp2"><link rel="stylesheet" href="signals.css"><script defer src="/monitor.js?v=imp2"></script><script defer src="signals.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to summary</a>
 <header class="topbar"><div class="topinner">
   <a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>GLOBAL RISK<br><b>MONITOR</b></span></a>
-  <nav aria-label="Risk indexes"><a href="/" aria-current="page">Summary</a><a href="/worldwar/">World War</a><a href="/ai/">AI Bubble</a><a href="#impeachment">Impeachment</a></nav>
+  <nav aria-label="Risk indexes"><a href="/" aria-current="page">Summary</a><a href="/worldwar/">World War</a><a href="/ai/">AI Bubble</a><a href="/impeachment/">Impeachment</a></nav>
   <button class="theme" id="theme" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Switch theme">◐</button>
 </div></header>
 <main id="main">
@@ -23,15 +23,6 @@
     <div class="legend"><span><i class="legend-dot war"></i> World War Risk</span><span><i class="legend-dot ai"></i> AI Bubble Risk</span><span><i class="legend-dot imp"></i> Impeachment Risk</span><span><i class="baseline-key"></i> 5.00 reference</span><span><i class="open-key"></i> Provisional</span></div>
     <div class="chart-detail" id="point-detail" aria-live="polite">Select an observation to see its date and score.</div>
   </section>
-  <section class="panel inquiry" id="impeachment" aria-labelledby="imp-title">
-    <h2 id="imp-title">Executive impeachment risk</h2>
-    <p>We track whether the House will adopt articles against at least one of the 17 officials below within 12 months. Senate conviction and removal are separate outcomes.</p>
-    <p>These provisional scores come from a retrospective review. Formal House action carries more weight than public calls or staffing changes. Links document events. The size of each adjustment reflects judgment.</p>
-    <div id="ledger">Loading history…</div>
-    <h3>Official watchlist</h3>
-    <p>Introduced resolutions record allegations. They do not establish misconduct. An unmatched search leaves risk unknown. <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
-    <div id="officials"></div>
-  </section>
   <section class="panel signals-panel" aria-labelledby="signals-title">
     <div class="panel-heading"><div><h2 id="signals-title">Prediction Market Signals</h2><p>Polymarket · contract-specific market-implied YES probabilities</p></div><span id="signals-status" class="pill" role="status">Checking feed…</span></div>
     <div id="signals-groups" class="signals-groups" aria-live="polite"></div>
@@ -40,5 +31,5 @@
   <aside class="methods"><div><h2>How to read this dashboard</h2><p>All three indexes start at 5.00 on November 21, 2026. Values are subjective relative-risk measures, not calibrated probabilities. A higher score indicates rising relative risk; the scores are not directly comparable probabilities across events.</p></div><div><h2>Data and updates</h2><p>Each index has its own methodology and assessment horizon. The summary reads the same validated data as the detailed dashboards and refreshes every minute when visible. Recovered or provisional observations are identified in the full assessments.</p></div></aside>
   <footer><span>Global Risk Monitor · source-backed assessments</span><span>Not a statistical probability or prediction.</span></footer>
 </main>
-<noscript><p class="nojs">JavaScript is required to load current scores. Open <a href="/worldwar/">World War Risk</a> or <a href="/ai/">AI Bubble Risk</a>.</p></noscript>
+<noscript><p class="nojs">JavaScript is required to load current scores. Open <a href="/worldwar/">World War Risk</a> · <a href="/ai/">AI Bubble Risk</a> · <a href="/impeachment/">Impeachment Risk</a>.</p></noscript>
 </body></html>
