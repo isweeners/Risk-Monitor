@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 umask 077
+echo "Installing standalone impeachment dashboard 4a7638b"
 app="$HOME/.config/appdata/risk-monitor"
 site="$app/site"
 [[ -s "$site/index.html" && -s "$site/signals.js" ]] || { echo "Install Risk Monitor and signals first" >&2; exit 1; }
@@ -11,7 +12,8 @@ echo "Backup $backup"
 mkdir -p "$stage/impeachment" "$backup/impeachment"
 files=(impeachment.json monitor.css monitor.js impeachment/index.html index.html)
 for f in "${files[@]}"; do
-  curl -fsSL --proto '=https' --retry 2 --max-time 45 "https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/site/$f" -o "$stage/$f"
+  echo "Downloading $f"
+  curl -fsSL --proto '=https' --retry 2 --max-time 45 "https://raw.githubusercontent.com/isweeners/Risk-Monitor/4a7638b109ebcad4bcbe70e683bbcf5462ebfa04/site/$f" -o "$stage/$f"
   test -s "$stage/$f"
   if [[ -f "$site/$f" ]]; then cp -p "$site/$f" "$backup/"; fi
 done
