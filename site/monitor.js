@@ -28,17 +28,33 @@
   function metric(label,value,info,style){
     const m=node("div");m.append(node("div",label,"metric-label"),node("div",value,"metric-value "+(style||"")),node("div",info,"metric-info"));return m;
   }
+  // Compare with the last published score in the preceding Monday–Sunday week.
+  function weeklyTrend(obs){
+    const last=obs.at(-1),day=86400000,end=dateNum(last.date);
+    const monday=end-((new Date(end).getUTCDay()+6)%7)*day;
+    const prior=obs.filter(o=>dateNum(o.date)<monday).at(-1);
+    const weekly=prior && dateNum(prior.date)>=monday-7*day;
+    const ref=weekly?prior:obs.at(-2);
+    if(!ref)return {change:null,label:"Reference baseline",title:fmt(last.date)};
+    const change=(Math.round(last.score*100)-Math.round(ref.score*100))/100;
+    const direction=change>0?"Risk increased":change<0?"Risk decreased":"No material change";
+    const period=weekly?"Since last week":"Since "+fmt(ref.date,true);
+    return {change,label:direction+" · "+sign(change)+" · "+period,title:fmt(ref.date)+" – "+fmt(last.date)};
+  }
   function card(spec){
     const d=cache.get(spec.id),error=errors.get(spec.id),c=node("article",undefined,"index-card "+spec.id);
     const head=node("div",undefined,"card-header"),title=node("div");title.append(node("h2",spec.title),node("div",spec.horizon,"sub"));head.append(title);
     if(!d){head.append(node("span",error?"Unavailable":"Loading","pill warning"));c.append(head,node("p",error?"Live dataset unavailable. Open the detailed page or retry.":"Loading live assessment…","load-error"));}
     else{
-      const obs=d.observations,last=obs.at(-1),prior=obs.at(-2),total=Number((last.score-5).toFixed(2));
+      const obs=d.observations,last=obs.at(-1),total=Number((last.score-5).toFixed(2));
       const provisional=(last.status+" "+(d.assessment.status||"")).toLowerCase().includes("provisional");
       head.append(node("span",error?"Stale · retrying":provisional?"Provisional":last.status,error||provisional?"pill warning":"pill"));c.append(head);
       const score=node("div",undefined,"score-row");score.append(node("span",fixed(last.score),"score "+cls(total)),node("span","/ 10","score-out"));c.append(score);
-      const trend=node("div",undefined,"trend "+cls(last.change));
-      trend.append(node("span",last.change>0?"↗":last.change<0?"↘":"→"),node("span",last.change===null?"Reference baseline":(last.change>0?"Risk increased":last.change<0?"Risk decreased":"No material change")+" · "+sign(last.change)));c.append(trend);
+      const {change,label,title:period}=weeklyTrend(obs);
+      const trend=node("div",undefined,"trend "+cls(change));
+      trend.title=period;
+      trend.append(node("span",change>0?"↗":change<0?"↘":"→"),node("span",label));
+      c.append(trend);
       const sc=node("div",undefined,"scale");sc.setAttribute("role","img");sc.setAttribute("aria-label",fixed(last.score)+" relative risk out of 10");const marker=node("i",undefined,"marker");marker.style.left=(last.score*10)+"%";sc.append(node("i",undefined,"mid"),marker);c.append(sc);
       const sl=node("div",undefined,"scale-label");sl.append(node("span","0 · Lower risk"),node("span","5 · Baseline"),node("span","10 · Higher risk"));c.append(sl);
       const m=node("div",undefined,"metrics");m.append(metric("Since baseline",sign(total),"From 5.00 on Nov 21",cls(total)),metric("Confidence",last.confidence,"Evidence quality, not probability",""));c.append(m);
