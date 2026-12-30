@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Live evidence-weighted risk monitoring dashboard.">
 <title>Executive Impeachment Risk | Global Risk Monitor</title>
-<link rel="stylesheet" href="/monitor.css?v=officials1"><script defer src="/monitor.js?v=officials1"></script>
+<link rel="stylesheet" href="/monitor.css?v=neutral5"><script defer src="/monitor.js?v=neutral5"></script>
 </head>
 <body data-page="imp">
 <a class="skip" href="#main">Skip to assessment</a>
@@ -23,21 +23,6 @@
     <div class="legend"><span><i class="legend-dot imp"></i> Impeachment Risk</span><span><i class="baseline-key"></i> 5.00 reference</span><span><i class="open-key"></i> Provisional</span></div>
     <div class="chart-detail" id="point-detail" aria-live="polite">Select an observation to see its date and score.</div>
   </section>
-  <section class="panel inquiry" id="impeachment" aria-labelledby="imp-title">
-    <h2 id="imp-title">Executive impeachment risk</h2>
-    <p>We track whether the House will adopt articles against at least one of the 17 officials below within 12 months. Senate conviction and removal are separate outcomes.</p>
-    <p>These provisional scores come from a retrospective review. Formal House action carries more weight than public calls or staffing changes. Links document events. The size of each adjustment reflects judgment.</p>
-    <div id="ledger">Loading history…</div>
-    <h3>Official watchlist</h3>
-    <p id="review-date"></p>
-    <p>Each sub-score measures documented House impeachment activity on a 0–10 scale. A zero means this review found no matching action. Risk may still exist. The overall index is assessed separately.</p>
-    <details><summary>How individual scores work</summary>
-      <p>We use the strongest verified step for each official in the Congress under review. A resolution introduced or referred within 30 days scores 5.00, one 31–90 days old scores 4.00, and an older one scores 2.00. A formal impeachment inquiry scores 6.00, committee approval scores 8.00 and House adoption scores 10.00. A tabled resolution earns no points on its own.</p>
-      <p>Scores use the review date. They measure neither probability nor misconduct. Searches may miss relevant actions.</p>
-    </details>
-    <p> <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
-    <div id="officials"></div>
-  </section>
   </div>
   <section class="panel inquiry" id="impeachment" aria-labelledby="imp-title">
     <h2 id="imp-title">Historical assessments</h2>
@@ -46,7 +31,13 @@
     <div id="ledger">Loading history… If this persists, reload the page or <a href="/impeachment.json">view the source data</a>.</div>
     </section>
   <section class="panel inquiry" id="watchlist"><h2>Official watchlist</h2>
-    <p>Introduced resolutions record allegations. They do not establish misconduct. An unmatched search leaves risk unknown. <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
+    <p id="review-date"></p>
+    <p>Each official starts at <strong>5.00</strong>. A higher score means greater relative risk of House impeachment over the next 12 months. Confidence reflects the evidence behind the assessment.</p>
+    <details><summary>How scores change</summary>
+      <p>With insufficient evidence, a new official starts at 5.00 with low confidence. A review without new evidence leaves the prior score unchanged. A score of 5.00 can also reflect offsetting evidence.</p>
+      <p>For the initial review, referrals added 1.00 within 30 days, 0.75 at 31–90 days and 0.25 thereafter. Tabling a separate resolution reduced the score by 0.50. These provisional weights reflect judgment. Scores stay between 0 and 10 and do not drift with time.</p>
+      <p>The overall index is assessed independently. Scores are relative indicators. A 5.00 does not imply a 50% chance or establish misconduct. <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
+    </details>
     <div id="officials"></div>
   </section>
   <footer><a href="/">← All risk indexes</a><a href="/impeachment.json">Source data (JSON)</a></footer>

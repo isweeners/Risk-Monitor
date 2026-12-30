@@ -66,31 +66,33 @@
     $(id).replaceChildren(t);
   }
   function officialScore(o,asOf){
-    if(o.stage==="none")return 0;
-    if(!o.source || !/^https:\/\//.test(o.source) || !/^\d{4}-\d{2}-\d{2}$/.test(o.actionDate))return null;
-    const days=(dateNum(asOf)-dateNum(o.actionDate))/86400000;
-    if(!Number.isFinite(days)||days<0||new Date(dateNum(o.actionDate)).toISOString().slice(0,10)!==o.actionDate)return null;
-    switch(o.stage){
-      case "introduced": case "referral": return days<=30?5:days<=90?4:2;
-      case "inquiry": return 6;
-      case "approved": return 8;
-      case "adopted": return 10;
-      default: return null;
+    let cents=500;
+    const events=[];
+    for(const e of Array.isArray(o.adjustments)?o.adjustments:[]){
+      if(!e||!Number.isFinite(e.delta)||Math.abs(e.delta)>10||!e.reason||!/^https:\/\//.test(e.source)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||e.date>asOf||!Number.isFinite(dateNum(e.date))||new Date(dateNum(e.date)).toISOString().slice(0,10)!==e.date)continue;
+      events.push(e);
     }
+    events.sort((a,b)=>a.date.localeCompare(b.date));
+    for(const e of events)cents=Math.max(0,Math.min(1000,cents+Math.round(e.delta*100)));
+    return {...o,events,points:cents/100,confidence:events.length&&["Moderate","High"].includes(o.confidence)?o.confidence:"Low"};
   }
   function renderCards(){
     const data=detail && cache.get("imp");
     if(data){
       table("ledger",["Review","Risk","Change","Evidence"],data.observations.map(o=>({values:[fmt(o.date),fixed(o.score),sign(o.change),o.summary],source:o.source})));
-      const ranked=data.watchlist.map(o=>({...o,points:officialScore(o,data.asOf)}))
-        .sort((a,b)=>(b.points??-1)-(a.points??-1));
-      if($("review-date"))$("review-date").textContent="Provisional · "+fmt(data.asOf)+" · "+ranked.filter(o=>o.points>0).length+" of "+ranked.length+" with verified action";
-      table("officials",["Official","Office","Sub-score","Scored action","House activity"],ranked.map(o=>({
-        values:[o.name,o.office,o.points===null?"Unrated":fixed(o.points)+" / 10",o.points>0?fmt(o.actionDate):"—",o.signal],source:o.source
+      const ranked=data.watchlist.map(o=>officialScore(o,data.asOf)).sort((a,b)=>b.points-a.points);
+      $("review-date").textContent="Provisional · "+fmt(data.asOf)+" · "+ranked.filter(o=>o.events.length).length+" of "+ranked.length+" with scored evidence";
+      table("officials",["Official","Office","Sub-score","Confidence","Evidence and adjustments"],ranked.map(o=>({
+        values:[o.name,o.office,fixed(o.points)+" / 10",o.confidence,o.events.length?"":"Neutral baseline · Insufficient evidence"]
       })));
       $("officials").querySelectorAll("tbody tr").forEach((row,i)=>{
-        const points=ranked[i].points;
-        if(points===null)return;
+        const {points,events}=ranked[i];
+        for(const e of events){
+          const line=node("div"),a=node("a"," Source ↗");
+          a.href=e.source;
+          line.append(node("strong",sign(e.delta)+" · "),fmt(e.date)+" — "+e.reason,a);
+          row.cells[4].append(line);
+        }
         const meter=node("span",undefined,"activity-bar");
         meter.setAttribute("aria-hidden","true");
         const fill=node("i");fill.style.width=(10*points)+"%";meter.append(fill);

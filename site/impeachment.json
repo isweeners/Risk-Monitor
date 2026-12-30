@@ -75,7 +75,22 @@
       "signal": "Judiciary received H.Res. 1684. The House tabled a separate resolution, H.Res. 1690, on Dec 9.",
       "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih",
       "stage": "referral",
-      "actionDate": "2026-12-03"
+      "actionDate": "2026-12-03",
+      "confidence": "Moderate",
+      "adjustments": [
+        {
+          "date": "2026-12-03",
+          "delta": 1,
+          "reason": "Judiciary received H.Res. 1684.",
+          "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih"
+        },
+        {
+          "date": "2026-12-09",
+          "delta": -0.5,
+          "reason": "The House tabled a separate resolution, H.Res. 1690.",
+          "source": "https://www.govinfo.gov/app/details/BILLS-119hres1690ih"
+        }
+      ]
     },
     {
       "office": "Defense",
@@ -83,7 +98,16 @@
       "signal": "The House voted to refer H.Res. 1655 to Judiciary.",
       "source": "https://www.govinfo.gov/app/details/BILLS-119hres1655ih",
       "stage": "referral",
-      "actionDate": "2026-11-10"
+      "actionDate": "2026-11-10",
+      "confidence": "Moderate",
+      "adjustments": [
+        {
+          "date": "2026-11-10",
+          "delta": 0.75,
+          "reason": "The House referred H.Res. 1655 to Judiciary.",
+          "source": "https://www.govinfo.gov/app/details/BILLS-119hres1655ih"
+        }
+      ]
     },
     {
       "office": "Health and Human Services",
@@ -91,91 +115,128 @@
       "signal": "Judiciary received H.Res. 944.",
       "source": "https://www.govinfo.gov/app/details/BILLS-119hres944ih",
       "stage": "referral",
-      "actionDate": "2025-12-10"
+      "actionDate": "2025-12-10",
+      "confidence": "Low",
+      "adjustments": [
+        {
+          "date": "2025-12-10",
+          "delta": 0.25,
+          "reason": "Judiciary received H.Res. 944. The referral was over a year old at the initial review.",
+          "source": "https://www.govinfo.gov/app/details/BILLS-119hres944ih"
+        }
+      ]
     },
     {
       "office": "Vice President",
       "name": "JD Vance",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "State",
       "name": "Marco Rubio",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Treasury",
       "name": "Scott Bessent",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Justice",
       "name": "Todd Blanche",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Interior",
       "name": "Doug Burgum",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Agriculture",
       "name": "Brooke Rollins",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Commerce",
       "name": "Howard Lutnick",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Labor",
       "name": "Keith Sonderling",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Housing and Urban Development",
       "name": "Scott Turner",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Transportation",
       "name": "Sean Duffy",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Energy",
       "name": "Chris Wright",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Education",
       "name": "Linda McMahon",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Veterans Affairs",
       "name": "Doug Collins",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     },
     {
       "office": "Homeland Security",
       "name": "Markwayne Mullin",
       "signal": "No matching resolution verified in this review.",
-      "stage": "none"
+      "stage": "none",
+      "confidence": "Low",
+      "adjustments": []
     }
   ]
 }

@@ -34,4 +34,7 @@
 #officials td:nth-child(3){font-weight:700}
 .activity-bar{display:block;background:var(--border);height:5px;width:90px;border-radius:4px;margin-top:5px;overflow:hidden}
 .activity-bar i{display:block;height:100%;background:var(--imp)}
-@media(max-width:740px){#officials table,#officials tbody,#officials tr,#officials td{display:block}#officials thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}#officials tr{padding:12px 0;border-bottom:1px solid var(--border)}#officials td{border:none;padding:3px 0}#officials td:nth-child(3):before{content:"Sub-score "}#officials td:nth-child(4):before{content:"Scored action · "}}
+@media(max-width:740px){#officials table,#officials tbody,#officials tr,#officials td{display:block}#officials thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}#officials tr{padding:12px 0;border-bottom:1px solid var(--border)}#officials td{border:none;padding:3px 0}#officials td:nth-child(3):before{content:"Sub-score "}#officials td:nth-child(4):before{content:"Confidence · "}}
+
+.activity-bar{position:relative}.activity-bar:after{content:"";position:absolute;left:50%;top:0;height:100%;width:2px;background:var(--text)}
+#officials td:last-child div+div{margin-top:8px}#watchlist details{margin-bottom:16px}
