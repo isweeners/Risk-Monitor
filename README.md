@@ -74,3 +74,7 @@ curl -fsSL https://raw.githubusercontent.com/isweeners/Risk-Monitor/main/update-
 Open /impeachment/. The installer backs up the affected files, verifies their HTTP contents on port 8082 and restores backups on verification failure. It leaves Compose, cron and proxies alone. Run it again to pull future GitHub revisions. Browser refresh reads the installed snapshot.
 
 site/impeachment.json stores stability (10 minus displayed risk) and signed stability changes, like the other sources. Nov 21 through Dec 29, 2026 are provisional reconstructions from the prior review. The index tracks House adoption of articles against any covered official within 12 months. Source links support events only. Watchlist entries are a limited search of 119th Congress resolutions against current officials. Recheck the roster and bill status at each review.
+
+### Individual activity scores
+
+Update each watchlist entry's stage, actionDate (YYYY-MM-DD), source and signal with the review. Use none only after checking for qualifying actions. The detail page calculates scores against asOf. Introduced or referred articles (introduced, referral) earn 5 through day 30, 4 through day 90 and 2 thereafter. Stages inquiry, approved and adopted earn 6, 8 and 10. Use the strongest qualifying action. Exclude tabled measures and recheck all entries when Congress changes. Missing stages or incomplete positive evidence display as Unrated. These scores never change the overall history.

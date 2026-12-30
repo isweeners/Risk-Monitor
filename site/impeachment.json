@@ -72,90 +72,110 @@
     {
       "office": "President",
       "name": "Donald Trump",
-      "signal": "H.Res. 1684 referred to Judiciary. A separate resolution, H.Res. 1690, was tabled.",
-      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih"
+      "signal": "Judiciary received H.Res. 1684. The House tabled a separate resolution, H.Res. 1690, on Dec 9.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1684ih",
+      "stage": "referral",
+      "actionDate": "2026-12-03"
     },
     {
       "office": "Defense",
       "name": "Pete Hegseth",
-      "signal": "H.Res. 1655 introduced in the 119th Congress.",
-      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1655ih"
+      "signal": "The House voted to refer H.Res. 1655 to Judiciary.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres1655ih",
+      "stage": "referral",
+      "actionDate": "2026-11-10"
     },
     {
       "office": "Health and Human Services",
       "name": "Robert F. Kennedy Jr.",
-      "signal": "H.Res. 944 introduced in the 119th Congress.",
-      "source": "https://www.govinfo.gov/app/details/BILLS-119hres944ih"
+      "signal": "Judiciary received H.Res. 944.",
+      "source": "https://www.govinfo.gov/app/details/BILLS-119hres944ih",
+      "stage": "referral",
+      "actionDate": "2025-12-10"
     },
     {
       "office": "Vice President",
       "name": "JD Vance",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "State",
       "name": "Marco Rubio",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Treasury",
       "name": "Scott Bessent",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Justice",
       "name": "Todd Blanche",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Interior",
       "name": "Doug Burgum",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Agriculture",
       "name": "Brooke Rollins",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Commerce",
       "name": "Howard Lutnick",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Labor",
       "name": "Keith Sonderling",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Housing and Urban Development",
       "name": "Scott Turner",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Transportation",
       "name": "Sean Duffy",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Energy",
       "name": "Chris Wright",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Education",
       "name": "Linda McMahon",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Veterans Affairs",
       "name": "Doug Collins",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     },
     {
       "office": "Homeland Security",
       "name": "Markwayne Mullin",
-      "signal": "No matching resolution verified in this review."
+      "signal": "No matching resolution verified in this review.",
+      "stage": "none"
     }
   ]
 }

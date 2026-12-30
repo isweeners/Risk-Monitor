@@ -65,11 +65,37 @@
     }
     $(id).replaceChildren(t);
   }
+  function officialScore(o,asOf){
+    if(o.stage==="none")return 0;
+    if(!o.source || !/^https:\/\//.test(o.source) || !/^\d{4}-\d{2}-\d{2}$/.test(o.actionDate))return null;
+    const days=(dateNum(asOf)-dateNum(o.actionDate))/86400000;
+    if(!Number.isFinite(days)||days<0||new Date(dateNum(o.actionDate)).toISOString().slice(0,10)!==o.actionDate)return null;
+    switch(o.stage){
+      case "introduced": case "referral": return days<=30?5:days<=90?4:2;
+      case "inquiry": return 6;
+      case "approved": return 8;
+      case "adopted": return 10;
+      default: return null;
+    }
+  }
   function renderCards(){
     const data=detail && cache.get("imp");
     if(data){
       table("ledger",["Review","Risk","Change","Evidence"],data.observations.map(o=>({values:[fmt(o.date),fixed(o.score),sign(o.change),o.summary],source:o.source})));
-      table("officials",["Office","Official","House activity"],data.watchlist.map(o=>({values:[o.office,o.name,o.signal],source:o.source})));
+      const ranked=data.watchlist.map(o=>({...o,points:officialScore(o,data.asOf)}))
+        .sort((a,b)=>(b.points??-1)-(a.points??-1));
+      if($("review-date"))$("review-date").textContent="Provisional · "+fmt(data.asOf)+" · "+ranked.filter(o=>o.points>0).length+" of "+ranked.length+" with verified action";
+      table("officials",["Official","Office","Sub-score","Scored action","House activity"],ranked.map(o=>({
+        values:[o.name,o.office,o.points===null?"Unrated":fixed(o.points)+" / 10",o.points>0?fmt(o.actionDate):"—",o.signal],source:o.source
+      })));
+      $("officials").querySelectorAll("tbody tr").forEach((row,i)=>{
+        const points=ranked[i].points;
+        if(points===null)return;
+        const meter=node("span",undefined,"activity-bar");
+        meter.setAttribute("aria-hidden","true");
+        const fill=node("i");fill.style.width=(10*points)+"%";meter.append(fill);
+        row.cells[2].append(meter);
+      });
     }else if(detail && errors.has("imp"))$("ledger").textContent="Assessment unavailable. Refresh to retry.";
      $("cards").replaceChildren(...sources.map(card)); }
   function chart(){

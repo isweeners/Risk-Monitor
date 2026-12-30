@@ -27,3 +27,11 @@
 .inquiry+footer a{color:var(--primary)}
 @media(max-width:940px){.outlook{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:540px){.outlook .panel-heading{flex-wrap:wrap}.inquiry table,.inquiry tbody,.inquiry tr,.inquiry td{display:block}.inquiry tr{padding:10px 0;border-bottom:1px solid var(--border)}.inquiry td{border:none;padding:3px 0;font-size:14px}.inquiry thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}.inquiry td:first-child{font-weight:700}#ledger td:not(:last-child){display:inline-block;margin-right:12px}#ledger td:nth-child(2):before{content:"Risk "}#ledger td:nth-child(3):before{content:"Δ "}}
+
+#watchlist summary{cursor:pointer;font-weight:650;color:var(--primary)}
+#review-date{font-weight:650}#officials td:first-child{font-weight:650}
+#officials td:nth-child(3),#officials td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
+#officials td:nth-child(3){font-weight:700}
+.activity-bar{display:block;background:var(--border);height:5px;width:90px;border-radius:4px;margin-top:5px;overflow:hidden}
+.activity-bar i{display:block;height:100%;background:var(--imp)}
+@media(max-width:740px){#officials table,#officials tbody,#officials tr,#officials td{display:block}#officials thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}#officials tr{padding:12px 0;border-bottom:1px solid var(--border)}#officials td{border:none;padding:3px 0}#officials td:nth-child(3):before{content:"Sub-score "}#officials td:nth-child(4):before{content:"Scored action · "}}

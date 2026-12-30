@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Live evidence-weighted risk monitoring dashboard.">
 <title>Executive Impeachment Risk | Global Risk Monitor</title>
-<link rel="stylesheet" href="/monitor.css?v=imp2"><script defer src="/monitor.js?v=imp2"></script>
+<link rel="stylesheet" href="/monitor.css?v=officials1"><script defer src="/monitor.js?v=officials1"></script>
 </head>
 <body data-page="imp">
 <a class="skip" href="#main">Skip to assessment</a>
@@ -29,7 +29,13 @@
     <p>These provisional scores come from a retrospective review. Formal House action carries more weight than public calls or staffing changes. Links document events. The size of each adjustment reflects judgment.</p>
     <div id="ledger">Loading history…</div>
     <h3>Official watchlist</h3>
-    <p>Introduced resolutions record allegations. They do not establish misconduct. An unmatched search leaves risk unknown. <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
+    <p id="review-date"></p>
+    <p>Each sub-score measures documented House impeachment activity on a 0–10 scale. A zero means this review found no matching action. Risk may still exist. The overall index is assessed separately.</p>
+    <details><summary>How individual scores work</summary>
+      <p>We use the strongest verified step for each official in the Congress under review. A resolution introduced or referred within 30 days scores 5.00, one 31–90 days old scores 4.00, and an older one scores 2.00. A formal impeachment inquiry scores 6.00, committee approval scores 8.00 and House adoption scores 10.00. A tabled resolution earns no points on its own.</p>
+      <p>Scores use the review date. They measure neither probability nor misconduct. Searches may miss relevant actions.</p>
+    </details>
+    <p> <a href="https://www.whitehouse.gov/administration/cabinet/">Cabinet roster ↗</a></p>
     <div id="officials"></div>
   </section>
   </div>
